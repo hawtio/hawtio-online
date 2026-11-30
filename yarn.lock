@@ -1415,10 +1415,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@hawtio/camel-model-v4_18@npm:@hawtio/camel-model@~4.18.6":
+  version: 4.18.6
+  resolution: "@hawtio/camel-model@npm:4.18.6"
+  checksum: 10/f639e21090e4d6881f634ea07bf6b4dbdfbc98a5f1eaaa615e07eb283c4dacaf2cab385c116716b916a3745cea9a396f9a668352bb909573039c9488566902f5
+  languageName: node
+  linkType: hard
+
 "@hawtio/camel-model-v4_22@npm:@hawtio/camel-model@~4.22.1":
   version: 4.22.2
   resolution: "@hawtio/camel-model@npm:4.22.2"
   checksum: 10/22c60958269e7b0513bc479d4cab1aa87e8d6645681292bf0628413a9805ae21455792ccf7a8317e6830c0dffbabae627493c43a4339bdf180dbf1a8dc0d2452
+  languageName: node
+  linkType: hard
+
+"@hawtio/camel-model-v4_22@npm:@hawtio/camel-model@~4.22.3":
+  version: 4.22.3
+  resolution: "@hawtio/camel-model@npm:4.22.3"
+  checksum: 10/14770de1594ba44b7b49a998d281db25168563d00ada63511c558cacdc8007a9b82659c764001b79f013adb905bbf19839b2446d97ae6cf96dbdf8eaa38863d5
   languageName: node
   linkType: hard
 
@@ -1449,7 +1463,7 @@ __metadata:
     jest: "npm:^30.4.2"
     jest-extended: "npm:^7.0.0"
     jest-fetch-mock: "npm:^3.0.3"
-    jolokia.js: "npm:^2.6.0"
+    jolokia.js: "npm:^2.6.1"
     jwt-decode: "npm:^4.0.0"
     lru-cache: "npm:^11.5.1"
     method-override: "npm:^3.0.0"
@@ -1475,7 +1489,7 @@ __metadata:
   resolution: "@hawtio/online-kubernetes-api-app@workspace:packages/kubernetes-api-app"
   dependencies:
     "@hawtio/online-kubernetes-api": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
@@ -1517,7 +1531,7 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.29.6"
     "@hawtio/online-oauth": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
@@ -1568,7 +1582,7 @@ __metadata:
   resolution: "@hawtio/online-management-api-app@workspace:packages/management-api-app"
   dependencies:
     "@hawtio/online-management-api": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
@@ -1610,8 +1624,8 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.29.6"
     "@hawtio/online-kubernetes-api": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
-    "@jolokia.js/simple": "npm:^2.6.0"
+    "@hawtio/react": "npm:^2.4.3"
+    "@jolokia.js/simple": "npm:^2.6.1"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
@@ -1630,7 +1644,7 @@ __metadata:
     jest-environment-jsdom: "npm:^30.4.1"
     jest-extended: "npm:^7.0.0"
     jest-fetch-mock: "npm:^3.0.3"
-    jolokia.js: "npm:^2.6.0"
+    jolokia.js: "npm:^2.6.1"
     monaco-editor: "npm:~0.56.0"
     react: "npm:^18.3.1"
     react-dom: "npm:^18.3.1"
@@ -1661,7 +1675,7 @@ __metadata:
   resolution: "@hawtio/online-oauth-app@workspace:packages/oauth-app"
   dependencies:
     "@hawtio/online-oauth": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
@@ -1705,7 +1719,7 @@ __metadata:
   resolution: "@hawtio/online-oauth@workspace:packages/oauth"
   dependencies:
     "@babel/core": "npm:^7.29.6"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@patternfly/react-charts": "npm:8.6.1"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
@@ -1785,7 +1799,7 @@ __metadata:
     "@hawtio/online-kubernetes-api": "workspace:*"
     "@hawtio/online-management-api": "workspace:*"
     "@hawtio/online-oauth": "workspace:*"
-    "@hawtio/react": "npm:^2.4.1"
+    "@hawtio/react": "npm:^2.4.3"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
     "@patternfly/patternfly": "npm:~6.6.1"
     "@patternfly/react-charts": "npm:8.6.1"
@@ -1835,7 +1849,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@hawtio/react@npm:2.4.1, @hawtio/react@npm:^2.4.1":
+"@hawtio/react@npm:2.4.1":
   version: 2.4.1
   resolution: "@hawtio/react@npm:2.4.1"
   dependencies:
@@ -1872,6 +1886,46 @@ __metadata:
     react-dom: ^17 || ^18 || ^19
     react-router: ^7
   checksum: 10/c28e32bd8b375e212eb70b84e8132b27af06ca271f4eb2907c4d9389bde08b974e0e0d8f5332988f0c32ac6548a6e2a89ce18be54afaff74352aadc6cd061997
+  languageName: node
+  linkType: hard
+
+"@hawtio/react@npm:^2.4.3":
+  version: 2.4.3
+  resolution: "@hawtio/react@npm:2.4.3"
+  dependencies:
+    "@hawtio/camel-model-v4_18": "npm:@hawtio/camel-model@~4.18.6"
+    "@hawtio/camel-model-v4_22": "npm:@hawtio/camel-model@~4.22.3"
+    "@jolokia.js/simple": "npm:^2.6.1"
+    "@module-federation/utilities": "npm:^3.1.83"
+    "@monaco-editor/react": "npm:^4.7.0"
+    "@thumbmarkjs/thumbmarkjs": "npm:^1.13.0"
+    dagre: "npm:^0.8.5"
+    dompurify: "npm:^3.5.0"
+    eventemitter3: "npm:^5.0.4"
+    jolokia.js: "npm:^2.6.1"
+    js-logger: "npm:^1.6.1"
+    jwt-decode: "npm:^4.0.0"
+    keycloak-js: "npm:^26.2.5"
+    oauth4webapi: "npm:^3.8.9"
+    react-markdown: "npm:^10.1.0"
+    react-split: "npm:^2.0.14"
+    reactflow: "npm:^11.11.4"
+    superstruct: "npm:^2.0.2"
+    victory: "npm:^38.0.1"
+    xml-formatter: "npm:^3.7.1"
+  peerDependencies:
+    "@patternfly/react-charts": ^8
+    "@patternfly/react-code-editor": ^6
+    "@patternfly/react-core": ^6
+    "@patternfly/react-icons": ^6
+    "@patternfly/react-styles": ^6
+    "@patternfly/react-table": ^6
+    "@patternfly/react-tokens": ^6
+    monaco-editor: ~0.56
+    react: ^17 || ^18 || ^19
+    react-dom: ^17 || ^18 || ^19
+    react-router: ^7
+  checksum: 10/d8fae3013e51d8ed06ab665c95607c32ce66e965dbd578b1e221a4bd471b0a3108894690d84fcd30a297bdaa301f9ee91744ccb0ccc63e52a56aa76dc267a8a5
   languageName: node
   linkType: hard
 
@@ -2330,15 +2384,6 @@ __metadata:
     "@types/yargs": "npm:^17.0.33"
     chalk: "npm:^4.1.2"
   checksum: 10/cc0999508613487c6d0f55661cd342ebe7cfe579fa9917534b94310204358f03f94524f70f00b4fe3c6dd2ccd0fd44657615a1b9f420ab310d68b43964bff87c
-  languageName: node
-  linkType: hard
-
-"@jolokia.js/simple@npm:^2.6.0":
-  version: 2.6.0
-  resolution: "@jolokia.js/simple@npm:2.6.0"
-  dependencies:
-    jolokia.js: "npm:2.6.0"
-  checksum: 10/088c3c5f96cf5484a44923b2b8af6cf62effe1fae34c265aefce710e6977741a090f68fb748640c19000f929dbfb423d258e21aec67d32e8a38eab8acde704db
   languageName: node
   linkType: hard
 
@@ -3530,6 +3575,13 @@ __metadata:
   version: 1.12.0
   resolution: "@thumbmarkjs/thumbmarkjs@npm:1.12.0"
   checksum: 10/f54a3724be09a9321344c4379462c3bea98f25b95c41bd119847b622b96b8d8538180e44e5a7f6ea3bbbc5e45b10f5fea5a1c53d5da5a953b05e9de608ed756a
+  languageName: node
+  linkType: hard
+
+"@thumbmarkjs/thumbmarkjs@npm:^1.13.0":
+  version: 1.13.0
+  resolution: "@thumbmarkjs/thumbmarkjs@npm:1.13.0"
+  checksum: 10/753dfc07017e28d860287e44d46a029280b645fa0d552c184af5d5f89ca4938cc210579e7649c10bc56c1ebbffe160952f98bc4fa79ea234e7e46a04d094339b
   languageName: node
   linkType: hard
 
@@ -7546,6 +7598,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dompurify@npm:^3.5.0":
+  version: 3.5.0
+  resolution: "dompurify@npm:3.5.0"
+  dependencies:
+    "@types/trusted-types": "npm:^2.0.7"
+  dependenciesMeta:
+    "@types/trusted-types":
+      optional: true
+  checksum: 10/958811c76d518c10683b78c06701552f3dd5fbc3b2de0070de5ebaa14bfd7587e1e6953e8c60852b87e02ae8e84174666f165849f6940b48efc913379e856423
+  languageName: node
+  linkType: hard
+
 "domutils@npm:^2.5.2, domutils@npm:^2.8.0":
   version: 2.8.0
   resolution: "domutils@npm:2.8.0"
@@ -10796,13 +10860,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jolokia.js@npm:2.6.0, jolokia.js@npm:^2.6.0":
-  version: 2.6.0
-  resolution: "jolokia.js@npm:2.6.0"
-  checksum: 10/210cf756eb4779771ef7b5dad4262e9627d96184a8656ee7fa82c5b77ba1b9b64d2f0c73141faa039ab5cf5f7762db820fe4c1aef50c8d0a0784af8b225dd3c8
-  languageName: node
-  linkType: hard
-
 "jolokia.js@npm:2.6.1, jolokia.js@npm:^2.6.1":
   version: 2.6.1
   resolution: "jolokia.js@npm:2.6.1"
@@ -12165,6 +12222,13 @@ __metadata:
   version: 3.8.8
   resolution: "oauth4webapi@npm:3.8.8"
   checksum: 10/7a212e4ed119dff57b44b81b0b36bd2d1f3bf3b152e201a6a864c854abad7cb5d20ada33f12e64ca544f1ea18ff0dc4b20ee847a680d5c33cb519e30f19b9045
+  languageName: node
+  linkType: hard
+
+"oauth4webapi@npm:^3.8.9":
+  version: 3.8.9
+  resolution: "oauth4webapi@npm:3.8.9"
+  checksum: 10/34d01c89a9c98e2a74d727eac65a33ac61f0dc33b16fce6ae3149bbd0690e3b59a374291f20caad46e1c3fb4b8ffd17f6e2a16e1ce2a2f7c259e5bcb60daaaac
   languageName: node
   linkType: hard
 
@@ -16560,6 +16624,15 @@ __metadata:
   dependencies:
     xml-parser-xo: "npm:^4.1.5"
   checksum: 10/8ddbd08e483d2a93a59c4a6f8b4845230bdea184f0e2d356d1dd11833738d2107cf43fae213f7ab8bb650da388916224887a1e846778bf3afbee9d3bbf05383a
+  languageName: node
+  linkType: hard
+
+"xml-formatter@npm:^3.7.1":
+  version: 3.7.1
+  resolution: "xml-formatter@npm:3.7.1"
+  dependencies:
+    xml-parser-xo: "npm:^4.1.5"
+  checksum: 10/3c1680d4ba561dd0fa76c7f0ef89fce912786eddff0c2b64bc616ffde8590a209cc90540f8b4c307cf5f07fb428219acfd0e6f0214e97c318a3aa73e61f7c832
   languageName: node
   linkType: hard
 
