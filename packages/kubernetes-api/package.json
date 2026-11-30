@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.6",
-    "@patternfly/react-charts": "8.6.1",
+    "@patternfly/react-charts": "8.7.0",
     "@patternfly/react-code-editor": "6.6.2",
     "@patternfly/react-core": "6.6.2",
     "@patternfly/react-icons": "6.6.1",

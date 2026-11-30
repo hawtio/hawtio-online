@@ -13,7 +13,7 @@
   "dependencies": {
     "@hawtio/online-kubernetes-api": "workspace:*",
     "@hawtio/react": "^2.4.1",
-    "@patternfly/react-charts": "8.6.1",
+    "@patternfly/react-charts": "8.7.0",
     "@patternfly/react-code-editor": "6.6.2",
     "@patternfly/react-core": "6.6.2",
     "@patternfly/react-icons": "6.6.1",

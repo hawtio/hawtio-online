@@ -1476,7 +1476,7 @@ __metadata:
   dependencies:
     "@hawtio/online-kubernetes-api": "workspace:*"
     "@hawtio/react": "npm:^2.4.1"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1519,7 +1519,7 @@ __metadata:
     "@hawtio/online-oauth": "workspace:*"
     "@hawtio/react": "npm:^2.4.1"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1569,7 +1569,7 @@ __metadata:
   dependencies:
     "@hawtio/online-management-api": "workspace:*"
     "@hawtio/react": "npm:^2.4.1"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1613,7 +1613,7 @@ __metadata:
     "@hawtio/react": "npm:^2.4.1"
     "@jolokia.js/simple": "npm:^2.6.0"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1662,7 +1662,7 @@ __metadata:
   dependencies:
     "@hawtio/online-oauth": "workspace:*"
     "@hawtio/react": "npm:^2.4.1"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1706,7 +1706,7 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.29.6"
     "@hawtio/react": "npm:^2.4.1"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -1788,7 +1788,7 @@ __metadata:
     "@hawtio/react": "npm:^2.4.1"
     "@jsonjoy.com/json-path": "npm:^18.24.0"
     "@patternfly/patternfly": "npm:~6.6.1"
-    "@patternfly/react-charts": "npm:8.6.1"
+    "@patternfly/react-charts": "npm:8.7.0"
     "@patternfly/react-code-editor": "npm:6.6.2"
     "@patternfly/react-core": "npm:6.6.2"
     "@patternfly/react-icons": "npm:6.6.1"
@@ -2861,12 +2861,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@patternfly/react-charts@npm:8.6.1":
-  version: 8.6.1
-  resolution: "@patternfly/react-charts@npm:8.6.1"
+"@patternfly/react-charts@npm:8.7.0":
+  version: 8.7.0
+  resolution: "@patternfly/react-charts@npm:8.7.0"
   dependencies:
-    "@patternfly/react-styles": "npm:^6.6.1"
-    "@patternfly/react-tokens": "npm:^6.6.1"
+    "@patternfly/react-styles": "npm:^6.7.0"
+    "@patternfly/react-tokens": "npm:^6.7.0"
     hoist-non-react-statics: "npm:^3.3.2"
     lodash: "npm:^4.17.23"
     tslib: "npm:^2.8.1"
@@ -2928,7 +2928,7 @@ __metadata:
       optional: true
     victory-zoom-container:
       optional: true
-  checksum: 10/eb065a79ada135f204135e20ed1861bbacf5384188bbcbc90ed03676bdc954687ca4339671d53c7bc4f600cc1e8728fd237235c7fa10984dd0ca3c8d4b6374b6
+  checksum: 10/0aad056516017792fdafaf9e1ed5299c24b52894a04ea4c7c6bbcfec4feddf5e15b1c5502f24cf4833d39e62dc8aca13f82b7cfe3e137c6ad8ecbca248451087
   languageName: node
   linkType: hard
 
