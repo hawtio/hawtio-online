@@ -37,7 +37,7 @@
     "@hawtio/online-kubernetes-api": "workspace:*",
     "@hawtio/online-management-api": "workspace:*",
     "@hawtio/online-oauth": "workspace:*",
-    "@hawtio/react": "^2.4.1",
+    "@hawtio/react": "^2.4.3",
     "@jsonjoy.com/json-path": "^18.24.0",
     "@patternfly/react-charts": "8.6.1",
     "@patternfly/react-code-editor": "6.6.2",
