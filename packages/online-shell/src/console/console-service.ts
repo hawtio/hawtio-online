@@ -10,10 +10,10 @@ enum LinkPath {
 }
 
 enum OS4 {
-  'dc' = 'deploymentconfigs',
-  'rc' = 'replicationcontrollers',
-  'rs' = 'replicasets',
-  'sts' = 'statefulsets',
+  dc = 'deploymentconfigs',
+  rc = 'replicationcontrollers',
+  rs = 'replicasets',
+  sts = 'statefulsets',
 }
 
 export interface OSLinkConfig {
