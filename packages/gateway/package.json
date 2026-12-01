@@ -30,7 +30,7 @@
     "express": "^5.3.0",
     "fetch-intercept": "^2.4.0",
     "helmet": "^8.1.0",
-    "http-proxy-middleware": "^3.0.7",
+    "http-proxy-middleware": "^3.0.11",
     "https": "^1.0.0",
     "jolokia.js": "^2.6.1",
     "jwt-decode": "^4.0.0",
