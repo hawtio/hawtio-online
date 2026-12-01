@@ -13,7 +13,7 @@
     "@hawtio/online-oauth": "workspace:*",
     "@hawtio/react": "^2.4.3",
     "@patternfly/react-charts": "8.6.1",
-    "@patternfly/react-code-editor": "6.6.2",
+    "@patternfly/react-code-editor": "6.7.0",
     "@patternfly/react-core": "6.6.2",
     "@patternfly/react-icons": "6.6.1",
     "@patternfly/react-styles": "6.6.1",
