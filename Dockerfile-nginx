@@ -56,7 +56,7 @@ RUN cat Makefile | grep ^VERSION.*[0-9] >> hawtio-online-version
 #
 # RHEL image supports s390, ppc64le, arm64 and amd64
 #
-FROM registry.access.redhat.com/ubi9/nginx-126:latest
+FROM registry.access.redhat.com/ubi9-minimal:latest
 
 #
 # From global variables
@@ -78,6 +78,7 @@ ARG NGINX_SHARE=/usr/share/nginx
 ARG NGINX_HTML=${NGINX_SHARE}/html
 ARG NGINX_ONLINE=${NGINX_HTML}/online
 ARG NGINX_USER
+ARG NGINX_MAJOR_VERSION=1.26
 
 #
 # Hawtio environment
@@ -94,55 +95,62 @@ ARG HAWTIO_ONLINE_BRANDING_DIR=branding
 ARG HAWTIO_DESCRIPTION="The Red Hat build of HawtIO helps discovering and managing Jolokia-monitored applications deployed on OpenShift."
 
 LABEL com.redhat.component="hawtio-container" \
-    description="${HAWTIO_DESCRIPTION}" \
-    io.hawt.artemis.version="${ARTEMIS_VERSION}" \
-    io.hawt.jolokia.version="${JOLOKIA_VERSION}" \
-    io.hawt.react.version="${HAWTIO_REACT_VERSION}" \
-    io.k8s.description="${HAWTIO_DESCRIPTION}" \
-    io.k8s.display-name="Red Hat build of HawtIO" \
-    io.openshift.expose-services="8443:https" \
-    io.openshift.tags="hawtio,jolokia" \
-    maintainer="Paul Richardson <Paul.Richardson3@ibm.com>" \
-    name="${HAWTIO_ONLINE_IMAGE_LABEL_NAME}" \
-    summary="${HAWTIO_DESCRIPTION}" \
-    version="${HAWTIO_ONLINE_VERSION}" \
-    version.file="/opt/hawtio/hawtio-online-version"
+      description="${HAWTIO_DESCRIPTION}" \
+      io.hawt.artemis.version="${ARTEMIS_VERSION}" \
+      io.hawt.jolokia.version="${JOLOKIA_VERSION}" \
+      io.hawt.react.version="${HAWTIO_REACT_VERSION}" \
+      io.k8s.description="${HAWTIO_DESCRIPTION}" \
+      io.k8s.display-name="Red Hat build of HawtIO" \
+      io.openshift.expose-services="8443:https" \
+      io.openshift.tags="hawtio,jolokia" \
+      maintainer="Paul Richardson <Paul.Richardson3@ibm.com>" \
+      name="${HAWTIO_ONLINE_IMAGE_LABEL_NAME}" \
+      summary="${HAWTIO_DESCRIPTION}" \
+      version="${HAWTIO_ONLINE_VERSION}" \
+      version.file="/opt/hawtio/hawtio-online-version"
 
 # Switch to root user
 USER 0
 
 #
-# Perform an upgrade of all packages to ensure
-# any outstanding packages are updates from the
-# base images
+# Upgrade base packages and install nginx + gettext (envsubst) + gawk
 #
-# - dnf required in non-minimal images
+# - Lock repos to public UBI 9 channels so subscribed RHEL build hosts do not
+#   pull 450+ MB of full RHEL repo metadata into /var/cache
+# - Disable weak dependencies and docs to minimize RPM count and CVE surface
 #
-RUN dnf upgrade -y
-
-# Install envsubst for template and awk for nginx script
-RUN dnf -y install --setopt=tsflags=nodocs gettext gawk \
-    && dnf clean all
+RUN microdnf -y module enable nginx:${NGINX_MAJOR_VERSION} && \
+    microdnf repoquery nginx && \
+    microdnf --setopt=install_weak_deps=0 \
+             --setopt=tsflags=nodocs \
+             upgrade -y && \
+    microdnf --setopt=install_weak_deps=0 \
+             --setopt=tsflags=nodocs \
+             install -y nginx gettext gawk && \
+    microdnf clean all && \
+    rm -rf /var/cache/yum /var/cache/dnf /var/log/dnf* /var/log/yum.*
 
 #
 # Modify the nginx configuration
 #
-# Forward request and error logs to docker log collector
-# - Change pid file location
-# - No need to remove nginx user on this image
-# - No need to change the port as already 8080
-# - modify perms for non-root runtime
-# - :0 needed on chown so the NGINX_CACHE permissions permit the nginx.pid
+# - Forward request and error logs to container log collector
+# - Change pid file location to writable cache dir
+# - Comment out 'user nginx;' and switch default listen port 80 -> 8080 for non-root runtime
+# - Ensure NGINX_USER exists in /etc/passwd and group 0 has write permissions (:0)
 #
 RUN mkdir -p ${NGINX_CACHE}/pods ${NGINX_CACHE}/rbac ${NGINX_CACHE}/rbac2 && \
     ln -sf /dev/stdout ${NGINX_LOG}/access.log && \
     ln -sf /dev/stderr ${NGINX_LOG}/error.log && \
     sed -i "s~pid.*~pid ${NGINX_CACHE}/nginx.pid;~g" ${NGINX_CONFIG} && \
+    sed -i 's/^user nginx;/#user nginx;/g' ${NGINX_CONFIG} && \
+    sed -i 's/listen       80;/listen       8080;/g; s/listen       \[::\]:80;/listen       [::]:8080;/g' ${NGINX_CONFIG} && \
+    grep -q ":${NGINX_USER}:" /etc/passwd || \
+      echo "default:x:${NGINX_USER}:0:default user:/opt/app-root/src:/sbin/nologin" >> /etc/passwd && \
     chown -R ${NGINX_USER}:0 ${NGINX_CACHE} ${NGINX_ETC} ${NGINX_LOG} ${NGINX_SHARE} && \
     chmod -R g=u ${NGINX_CACHE} ${NGINX_ETC} ${NGINX_LOG}
 
 #
-# Remove default installed boilerplate
+# Remove default installed boilerplate & ensure conf.d include exists once
 #
 RUN rm -f ${NGINX_ETC}/conf.d/default.conf \
           ${NGINX_HTML}/index.html
@@ -151,14 +159,15 @@ RUN rm -f ${NGINX_ETC}/conf.d/default.conf \
 # ubi9/nginx image removes default nginx include directory of /etc/nginx/conf.d
 # - note: hardened image does not have this issue
 #
-RUN sed -i '/http {/a \    include /etc/nginx/conf.d/*.conf;' /etc/nginx/nginx.conf
+RUN grep -q "include /etc/nginx/conf.d/\*.conf;" ${NGINX_CONFIG} || \
+      sed -i '/http {/a \    include /etc/nginx/conf.d/*.conf;' ${NGINX_CONFIG}
 
 #
 # Update locations of osconsole config
 #
 RUN mkdir -p ${NGINX_ONLINE}/osconsole && \
     touch ${NGINX_ONLINE}/osconsole/config.json && \
-    chown ${NGINX_USER} ${NGINX_ONLINE}/osconsole/config.json && \
+    chown ${NGINX_USER}:0 ${NGINX_ONLINE}/osconsole/config.json && \
     chmod g=u ${NGINX_ONLINE}/osconsole/config.json
 
 #
@@ -201,7 +210,7 @@ COPY --from=staging ${HAWTIO_ONLINE_STAGING_DIR}/docker/licenses \
 #
 # Finalize permissions for nginx files
 #
-RUN chown -R ${NGINX_USER} ${NGINX_SHARE}
+RUN chown -R ${NGINX_USER}:0 ${NGINX_SHARE}
 
 EXPOSE 8443
 
