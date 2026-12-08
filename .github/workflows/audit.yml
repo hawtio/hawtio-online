@@ -4,6 +4,8 @@ on:
   schedule:
     # Run it every Sunday
     - cron: '0 0 * * 0'
+  # Allow manual run if necessary
+  workflow_dispatch:
 
 permissions:
   contents: read

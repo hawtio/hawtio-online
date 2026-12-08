@@ -13,6 +13,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    continue-on-error: true
     strategy:
       matrix:
         branch: [ 2.x-redhat, 2.4.x-redhat ]

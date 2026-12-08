@@ -11,6 +11,8 @@ on:
       - main
     paths-ignore:
       - '**.md'
+  # Allow manual run if necessary
+  workflow_dispatch:
 
 permissions:
   contents: read
