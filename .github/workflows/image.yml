@@ -25,7 +25,7 @@ jobs:
       - name: Install QEMU static binaries for Podman
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static binfmt-support
+          sudo apt-get install -y qemu-user binfmt-support
       - name: Checkout code
         uses: actions/checkout@v7
         with:
